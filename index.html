@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Quản Lý Chuồng Heo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            --accent: #27ae60;
+            --bg: #f0f2f5;
+            --card-bg: #ffffff;
+            --text: #333;
+            --border: #ddd;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 { margin: 0; font-size: 24px; text-transform: uppercase; }
+
+        /* --- STYLES CHO TABS (TRANG) --- */
+        .tab-menu {
+            display: flex;
+            background: var(--secondary);
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            flex-wrap: wrap;
+        }
+
+        .tab-link {
+            background: inherit;
+            color: white;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .tab-link:hover { background: #415b76; }
+        .tab-link.active { background: var(--accent); }
+
+        .tab-content {
+            display: none;
+            padding: 30px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            animation: fadeEffect 0.5s;
+        }
+
+        @keyframes fadeEffect {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        /* --- STYLES CHO GIAO DIỆN --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--primary);
+        }
+
+        .card h2 { margin-top: 0; color: var(--primary); border-bottom: 2px solid var(--bg); padding-bottom: 10px; font-size: 20px; }
+
+        /* Switch cho Bảng 1 */
+        .switch-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 10px; border-bottom: 1px solid var(--bg); }
+        .switch-row:last-child { border-bottom: none; }
+        .switch-row span { font-weight: 600; font-size: 16px; }
+        .switch { position: relative; display: inline-block; width: 54px; height: 28px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--accent); }
+        input:checked + .slider:before { transform: translateX(26px); }
+
+        /* Input Thời Gian */
+        .time-box { margin-bottom: 20px; background: #f9fafb; padding: 15px; border-radius: 8px; border: 1px solid var(--border); }
+        .time-box h3 { margin: 0 0 15px 0; font-size: 16px; color: #555; text-align: center;}
+        
+        .input-group { display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 10px; }
+        .input-group label { width: 40px; font-weight: 600; color: #666; }
+        .input-group input { width: 80px; padding: 8px; border: 1px solid #ccc; border-radius: 5px; text-align: center; font-size: 15px; }
+        
+        .btn-save {
+            width: 100%; padding: 12px; background: var(--primary); color: white;
+            border: none; border-radius: 6px; font-size: 16px; font-weight: bold;
+            cursor: pointer; transition: 0.3s; margin-top: 10px;
+        }
+        .btn-save:hover { background: var(--accent); }
+
+        /* Đặc thù cho bảng Cho Ăn */
+        .feeding-row { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 15px; }
+        .feeding-col { flex: 1; background: #fff; padding: 10px; border: 1px solid #ddd; border-radius: 6px; text-align: center; }
+        .feeding-col h4 { margin: 0 0 10px 0; color: #d35400; }
+        .feeding-col input { width: 100%; padding: 6px; margin: 2px 0; text-align: center; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Bảng Điều Khiển Trang Trại</h1>
+    </div>
+
+    <div class="tab-menu">
+        <button class="tab-link active" onclick="openTab(event, 'Trang1')">1. Điều Khiển Tay</button>
+        <button class="tab-link" onclick="openTab(event, 'Trang2')">2. Quạt & Bơm</button>
+        <button class="tab-link" onclick="openTab(event, 'Trang3')">3. Sưởi, Đèn & Cho Ăn</button>
+    </div>
+
+    <div id="Trang1" class="tab-content" style="display: block;">
+        <div class="grid-container" style="justify-content: center; display: flex;">
+            <div class="card" style="width: 100%; max-width: 600px;">
+                <h2>NÚT NHẤN TẮT/BẬT</h2>
+                
+                <div class="switch-row" style="background: #ffeaa7; border-radius: 8px; margin-bottom: 10px;">
+                    <span>Chế Độ Chạy Tay (Manual Mode)</span>
+                    <label class="switch"><input type="checkbox" id="BTN_MAN" onchange="sendBool('BTN_MAN', this.checked)"><span class="slider"></span></label>
+                </div>
+                
+                <div class="switch-row">
+                    <span>1. Quạt Thông Gió</span>
+                    <label class="switch"><input type="checkbox" id="BTN_QUAT_M" onchange="sendBool('BTN_QUAT_M', this.checked)"><span class="slider"></span></label>
+                </div>
+                <div class="switch-row">
+                    <span>2. Máy Bơm 1</span>
+                    <label class="switch"><input type="checkbox" id="BTN_BOM_M" onchange="sendBool('BTN_BOM_M', this.checked)"><span class="slider"></span></label>
+                </div>
+                <div class="switch-row">
+                    <span>3. Máy Bơm 2</span>
+                    <label class="switch"><input type="checkbox" id="BTN_BOM_2_M" onchange="sendBool('BTN_BOM_2_M', this.checked)"><span class="slider"></span></label>
+                </div>
+                <div class="switch-row">
+                    <span>4. Hệ Thống Sưởi</span>
+                    <label class="switch"><input type="checkbox" id="BTN_SUOI_M" onchange="sendBool('BTN_SUOI_M', this.checked)"><span class="slider"></span></label>
+                </div>
+                <div class="switch-row">
+                    <span>5. Động Cơ Cho Ăn</span>
+                    <label class="switch"><input type="checkbox" id="BTN_CHO_AN_M" onchange="sendBool('BTN_CHO_AN_M', this.checked)"><span class="slider"></span></label>
+                </div>
+                <div class="switch-row">
+                    <span>6. Đèn Chiếu Sáng</span>
+                    <label class="switch"><input type="checkbox" id="BTN_DEN_M" onchange="sendBool('BTN_DEN_M', this.checked)"><span class="slider"></span></label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="Trang2" class="tab-content">
+        <div class="grid-container">
+            
+            <div class="card">
+                <h2>1. CÀI ĐẶT QUẠT GIÓ</h2>
+                <div class="time-box">
+                    <div class="input-group">
+                        <label>BẬT:</label>
+                        <input type="number" id="BIEN_GIO_ON_QUAT" placeholder="Giờ">
+                        <span>:</span>
+                        <input type="number" id="BIEN_PHUT_ON_QUAT" placeholder="Phút">
+                    </div>
+                    <div class="input-group">
+                        <label>TẮT:</label>
+                        <input type="number" id="BIEN_GIO_OFF_QUAT" placeholder="Giờ">
+                        <span>:</span>
+                        <input type="number" id="BIEN_PHUT_OFF_QUAT" placeholder="Phút">
+                    </div>
+                    <button class="btn-save" onclick="saveSettings(['BIEN_GIO_ON_QUAT', 'BIEN_PHUT_ON_QUAT', 'BIEN_GIO_OFF_QUAT', 'BIEN_PHUT_OFF_QUAT'])">LƯU CÀI ĐẶT QUẠT</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>2. CÀI ĐẶT BƠM 1</h2>
+                <div class="time-box">
+                    <div class="input-group">
+                        <label>BẬT:</label>
+                        <input type="number" id="BIEN_GIO_ON_BOM" placeholder="Giờ">
+                        <span>:</span>
+                        <input type="number" id="BIEN_PHUT_ON_BOM" placeholder="Phút">
+                    </div>
+                    <div class="input-group">
+                        <label>TẮT:</label>
+                        <input type="number" id="BIEN_GIO_OFF_BOM" placeholder="Giờ">
+                        <span>:</span>
+                        <input type="number" id="BIEN_PHUT_OFF_BOM" placeholder="Phút">
+                    </div>
+                    <button class="btn-save" onclick="saveSettings(['BIEN_GIO_ON_BOM', 'BIEN_PHUT_ON_BOM', 'BIEN_GIO_OFF_BOM', 'BIEN_PHUT_OFF_BOM'])">LƯU BƠM 1</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>3. CÀI ĐẶT BƠM 2</h2>
+                <div class="time-box">
+                    <div class="input-group">
+                        <label>BẬT:</label>
+                        <input type="number" id="BIEN_GIO_ON_BOM2" placeholder="Giờ">
+                        <span>:</span>
+                        <input type="number" id="BIEN_PHUT_ON_BOM2" placeholder="Phút">
+                    </div>
+                    <div class="input-group">
+                        <label>TẮT:</label>
+                        <input type="number" id="BIEN_GIO_OFF_BOM2" placeholder="Giờ">
+                        <span>:</span>
+                        <input type="number" id="BIEN_PHUT_OFF_BOM2" placeholder="Phút">
+                    </div>
+                    <button class="btn-save" onclick="saveSettings(['BIEN_GIO_ON_BOM2', 'BIEN_PHUT_ON_BOM2', 'BIEN_GIO_OFF_BOM2', 'BIEN_PHUT_OFF_BOM2'])">LƯU BƠM 2</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="Trang3" class="tab-content">
+        <div class="grid-container">
+            
+            <div class="card">
+                <h2>4. CÀI ĐẶT SƯỞI</h2>
+                <div class="time-box">
+                    <div class="input-group">
+                        <label>BẬT:</label>
+                        <input type="number" id="BIEN_GIO_ON_SUOI" placeholder="Giờ">
+                        <span>:</span>
+                        <input type="number" id="BIEN_PHUT_ON_SUOI" placeholder="Phút">
+                    </div>
+                    <div class="input-group">
+                        <label>TẮT:</label>
+                        <input type="number" id="BIEN_GIO_OFF_SUOI" placeholder="Giờ">
+                        <span>:</span>
+                        <input type="number" id="BIEN_PHUT_OFF_SUOI" placeholder="Phút">
+                    </div>
+                    <button class="btn-save" onclick="saveSettings(['BIEN_GIO_ON_SUOI', 'BIEN_PHUT_ON_SUOI', 'BIEN_GIO_OFF_SUOI', 'BIEN_PHUT_OFF_SUOI'])">LƯU CÀI ĐẶT SƯỞI</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>5. LỊCH CHO ĂN TỰ ĐỘNG</h2>
+                <div class="time-box">
+                    <h3 style="margin-bottom: 10px;">Cài đặt 3 cữ ăn trong ngày</h3>
+                    
+                    <div class="feeding-row">
+                        <div class="feeding-col">
+                            <h4>Cữ 1</h4>
+                            <input type="number" id="BIEN_GIO_ON_CHO_AN" placeholder="Giờ">
+                            <input type="number" id="BIEN_PHUT_ON_CHO_AN" placeholder="Phút">
+                        </div>
+                        <div class="feeding-col">
+                            <h4>Cữ 2</h4>
+                            <input type="number" id="BIEN_GIO_ON_CHO_AN_2" placeholder="Giờ">
+                            <input type="number" id="BIEN_PHUT_ON_CHO_AN_2" placeholder="Phút">
+                        </div>
+                        <div class="feeding-col">
+                            <h4>Cữ 3</h4>
+                            <input type="number" id="BIEN_GIO_ON_CHO_AN_3" placeholder="Giờ">
+                            <input type="number" id="BIEN_PHUT_ON_CHO_AN_3" placeholder="Phút">
+                        </div>
+                    </div>
+                    
+                    <button class="btn-save" onclick="saveSettings(['BIEN_GIO_ON_CHO_AN', 'BIEN_PHUT_ON_CHO_AN', 'BIEN_GIO_ON_CHO_AN_2', 'BIEN_PHUT_ON_CHO_AN_2', 'BIEN_GIO_ON_CHO_AN_3', 'BIEN_PHUT_ON_CHO_AN_3'])">LƯU LỊCH CHO ĂN</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>6. CÀI ĐẶT ĐÈN</h2>
+                <div class="time-box">
+                    <div class="input-group">
+                        <label>BẬT:</label>
+                        <input type="number" id="BIEN_GIO_ON_DEN" placeholder="Giờ">
+                        <span>:</span>
+                        <input type="number" id="BIEN_PHUT_ON_DEN" placeholder="Phút">
+                    </div>
+                    <div class="input-group">
+                        <label>TẮT:</label>
+                        <input type="number" id="BIEN_GIO_OFF_DEN" placeholder="Giờ">
+                        <span>:</span>
+                        <input type="number" id="BIEN_PHUT_OFF_DEN" placeholder="Phút">
+                    </div>
+                    <button class="btn-save" onclick="saveSettings(['BIEN_GIO_ON_DEN', 'BIEN_PHUT_ON_DEN', 'BIEN_GIO_OFF_DEN', 'BIEN_PHUT_OFF_DEN'])">LƯU CÀI ĐẶT ĐÈN</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <script>
+        // --- SCRIPT 1: XỬ LÝ CHUYỂN TRANG (TABS) ---
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            tablinks = document.getElementsByClassName("tab-link");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+
+        // --- SCRIPT 2: CẤU HÌNH FIREBASE ---
+        const firebaseConfig = {
+            databaseURL: "https://chuongheo-8d87d-default-rtdb.asia-southeast1.firebasedatabase.app/"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+        const refWebToPLC = db.ref('Device_Control/Web_To_PLC');
+        const refPLCToWeb = db.ref('Device_Control/PLC_To_Web');
+
+        // --- SCRIPT 3: GỬI LỆNH XUỐNG PLC ---
+        // Hàm gửi BOOL (Công tắc)
+        function sendBool(tagName, isChecked) {
+            refWebToPLC.child(tagName).set(isChecked)
+                .catch((error) => console.error("Lỗi:", error));
+        }
+
+        // Hàm gửi INT (Cụm cài đặt thời gian)
+        function saveSettings(tagNamesArray) {
+            let updates = {};
+            let hasData = false;
+            
+            tagNamesArray.forEach(tag => {
+                let inputElement = document.getElementById(tag);
+                if(inputElement && inputElement.value !== "") {
+                    updates[tag] = parseInt(inputElement.value);
+                    hasData = true;
+                }
+            });
+
+            if (hasData) {
+                refWebToPLC.update(updates)
+                    .then(() => {
+                        alert("Đã lưu cấu hình xuống hệ thống thành công!");
+                        // Tự động xóa ô nhập để chuẩn bị cho lần nhập sau
+                        tagNamesArray.forEach(tag => {
+                            let el = document.getElementById(tag);
+                            if(el) el.value = "";
+                        });
+                    })
+                    .catch((error) => alert("Lỗi khi gửi: " + error));
+            } else {
+                alert("Vui lòng nhập ít nhất 1 thông số trước khi nhấn Lưu!");
+            }
+        }
+
+        // --- SCRIPT 4: LẮNG NGHE DỮ LIỆU TỪ PLC ---
+        refPLCToWeb.on('value', (snapshot) => {
+            const data = snapshot.val();
+            if (!data) return;
+
+            // Đồng bộ trạng thái các công tắc
+            const boolTags = ['BTN_MAN', 'BTN_BOM_M', 'BTN_BOM_2_M', 'BTN_QUAT_M', 'BTN_SUOI_M', 'BTN_DEN_M', 'BTN_CHO_AN_M'];
+            boolTags.forEach(tag => {
+                if (data[tag] !== undefined) {
+                    let switchElement = document.getElementById(tag);
+                    if(switchElement) switchElement.checked = data[tag];
+                }
+            });
+
+            // Đồng bộ thông số Giờ/Phút đang chạy trên PLC vào Placeholder
+            const intTags = Object.keys(data).filter(key => key.includes("BIEN_"));
+            intTags.forEach(tag => {
+                let inputElement = document.getElementById(tag);
+                if(inputElement) {
+                    let text = tag.includes("GIO") ? "Giờ" : "Phút";
+                    inputElement.placeholder = `${text} PLC: ${data[tag]}`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
