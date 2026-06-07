@@ -113,6 +113,166 @@
         }
         .btn-save:hover { background: var(--accent); }
 
+        /* ── CARD NHIỆT ĐỘ NANO ───────────────────────────────── */
+        .temp-card {
+            border-top: 5px solid #e74c3c;
+            grid-column: 1 / -1; /* Chiếm full hàng */
+        }
+        .temp-card h2 { color: #c0392b; }
+
+        .temp-display-row {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .temp-gauge {
+            flex: 1;
+            min-width: 160px;
+            max-width: 220px;
+            background: #f9fafb;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            padding: 20px 15px 15px;
+            text-align: center;
+            position: relative;
+        }
+
+        .temp-gauge-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888;
+            margin-bottom: 8px;
+        }
+
+        .temp-gauge-value {
+            font-size: 46px;
+            font-weight: 700;
+            line-height: 1;
+            margin: 4px 0 6px;
+        }
+
+        .temp-gauge-value.thuc  { color: #e74c3c; }
+        .temp-gauge-value.dat   { color: #2980b9; }
+
+        .temp-gauge-unit {
+            font-size: 18px;
+            font-weight: 600;
+            vertical-align: super;
+            margin-left: 2px;
+        }
+
+        /* Đèn báo trạng thái sưởi */
+        .heating-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 6px;
+            transition: all .4s;
+        }
+        .heating-badge.on  { background: #fde8e8; color: #c0392b; border: 1.5px solid #e74c3c; }
+        .heating-badge.off { background: #eafaf1; color: #1e8449;  border: 1.5px solid #27ae60; }
+        .heating-dot {
+            width: 9px; height: 9px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .heating-badge.on  .heating-dot { background: #e74c3c; animation: blink 1s infinite; }
+        .heating-badge.off .heating-dot { background: #27ae60; animation: none; }
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+        /* Kết nối Nano */
+        .nano-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 18px;
+        }
+        .nano-status.online  { background: #eafaf1; color: #1e8449; }
+        .nano-status.offline { background: #fef9e7; color: #9a7d0a; }
+        .nano-dot {
+            width: 8px; height: 8px; border-radius: 50%;
+        }
+        .nano-status.online  .nano-dot { background: #27ae60; }
+        .nano-status.offline .nano-dot { background: #f39c12; animation: blink 1.5s infinite; }
+
+        /* Thanh kéo nhiệt độ cài đặt */
+        .setpoint-section {
+            background: #f0f7ff;
+            border: 1px solid #aed6f1;
+            border-radius: 10px;
+            padding: 18px 20px;
+        }
+
+        .setpoint-section h3 {
+            margin: 0 0 16px;
+            font-size: 15px;
+            color: #1a5276;
+        }
+
+        .slider-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .temp-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            flex: 1;
+            height: 8px;
+            border-radius: 5px;
+            background: linear-gradient(to right, #aed6f1 0%, #2980b9 100%);
+            outline: none;
+            cursor: pointer;
+        }
+        .temp-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            background: #2980b9;
+            border: 3px solid #fff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: background .2s, transform .1s;
+        }
+        .temp-slider::-webkit-slider-thumb:active { transform: scale(1.2); background: #1a6fa8; }
+
+        .slider-val-box {
+            width: 64px;
+            padding: 7px 5px;
+            border: 1.5px solid #2980b9;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a5276;
+            background: #fff;
+        }
+
+        .slider-limits {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 14px;
+            padding: 0 2px;
+        }
+
         /* Đặc thù cho bảng Cho Ăn */
         .feeding-row { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 15px; }
         .feeding-col { flex: 1; background: #fff; padding: 10px; border: 1px solid #ddd; border-radius: 6px; text-align: center; }
@@ -130,6 +290,7 @@
         <button class="tab-link active" onclick="openTab(event, 'Trang1')">1. Điều Khiển Tay</button>
         <button class="tab-link" onclick="openTab(event, 'Trang2')">2. Quạt & Bơm</button>
         <button class="tab-link" onclick="openTab(event, 'Trang3')">3. Sưởi, Đèn & Cho Ăn</button>
+        <button class="tab-link" onclick="openTab(event, 'Trang4')">4. Giám Sát Nhiệt Độ</button>
     </div>
 
     <div id="Trang1" class="tab-content" style="display: block;">
@@ -138,7 +299,7 @@
                 <h2>NÚT NHẤN TẮT/BẬT</h2>
                 
                 <div class="switch-row" style="background: #ffeaa7; border-radius: 8px; margin-bottom: 10px;">
-                    <span>Chế Độ Chạy Tay (Manual Mode)</span>
+                    <span>Chế Độ Chạy Auto (Auto Mode)</span>
                     <label class="switch"><input type="checkbox" id="BTN_MAN" onchange="sendBool('BTN_MAN', this.checked)"><span class="slider"></span></label>
                 </div>
                 
@@ -235,7 +396,7 @@
 
     <div id="Trang3" class="tab-content">
         <div class="grid-container">
-            
+
             <div class="card">
                 <h2>4. CÀI ĐẶT SƯỞI</h2>
                 <div class="time-box">
@@ -304,6 +465,70 @@
         </div>
     </div>
 
+    <div id="Trang4" class="tab-content">
+        <div class="grid-container" style="justify-content:center; display:flex;">
+            <div class="card temp-card" style="width:100%; max-width:700px;">
+                <h2>🌡️ GIÁM SÁT & ĐIỀU KHIỂN NHIỆT ĐỘ (ARDUINO NANO)</h2>
+
+                <!-- Trạng thái kết nối Nano -->
+                <div style="text-align:center;">
+                    <span class="nano-status offline" id="nano-status-badge">
+                        <span class="nano-dot"></span>
+                        <span id="nano-status-text">Đang chờ kết nối Nano...</span>
+                    </span>
+                </div>
+
+                <!-- 2 đồng hồ nhiệt độ -->
+                <div class="temp-display-row">
+                    <div class="temp-gauge">
+                        <div class="temp-gauge-label">Nhiệt Độ Thực Tế</div>
+                        <div class="temp-gauge-value thuc">
+                            <span id="nhiet-do-thuc">--</span><span class="temp-gauge-unit">°C</span>
+                        </div>
+                        <div id="heating-badge" class="heating-badge off">
+                            <span class="heating-dot"></span>
+                            <span id="heating-text">Sưởi: Tắt</span>
+                        </div>
+                    </div>
+
+                    <div class="temp-gauge">
+                        <div class="temp-gauge-label">Nhiệt Độ Cài Đặt (Nano)</div>
+                        <div class="temp-gauge-value dat">
+                            <span id="nhiet-do-cai-dat-hien-thi">--</span><span class="temp-gauge-unit">°C</span>
+                        </div>
+                        <div style="font-size:12px; color:#888; margin-top:8px;">Giá trị đang chạy trên Nano</div>
+                    </div>
+                </div>
+
+                <!-- Thanh kéo cài đặt nhiệt độ từ Web -->
+                <div class="setpoint-section">
+                    <h3>⚙️ Điều Chỉnh Nhiệt Độ Cài Đặt Từ Web</h3>
+                    <div class="slider-row">
+                        <span style="font-size:13px;color:#666;white-space:nowrap;">0°C</span>
+                        <input  type="range"
+                                class="temp-slider"
+                                id="setpoint-slider"
+                                min="0" max="100" step="0.5" value="40"
+                                oninput="onSliderInput(this.value)">
+                        <span style="font-size:13px;color:#666;white-space:nowrap;">100°C</span>
+                        <input  type="number"
+                                class="slider-val-box"
+                                id="setpoint-input"
+                                min="0" max="100" step="0.5" value="40"
+                                oninput="onManualInput(this.value)">
+                        <span style="font-size:16px;font-weight:700;color:#1a5276;">°C</span>
+                    </div>
+                    <div class="slider-limits">
+                        <span>Kéo thanh trượt hoặc nhập trực tiếp để thay đổi nhiệt độ cài đặt</span>
+                    </div>
+                    <button class="btn-save" style="background:#1a5276;" onclick="saveSetpoint()">
+                        📤 GỬI NHIỆT ĐỘ CÀI ĐẶT XUỐNG NANO
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 
@@ -329,8 +554,76 @@
         };
         firebase.initializeApp(firebaseConfig);
         const db = firebase.database();
-        const refWebToPLC = db.ref('Device_Control/Web_To_PLC');
-        const refPLCToWeb = db.ref('Device_Control/PLC_To_Web');
+        const refWebToPLC  = db.ref('Device_Control/Web_To_PLC');
+        const refPLCToWeb  = db.ref('Device_Control/PLC_To_Web');
+
+        // ── Firebase refs cho Nano ──────────────────────────────────────
+        const refNanoToWeb = db.ref('Device_Control/Nano_To_Web');
+        const refWebToNano = db.ref('Device_Control/Web_To_Nano');
+
+        // ── Đồng bộ thanh slider <-> ô nhập số ─────────────────────────
+        function onSliderInput(val) {
+            document.getElementById('setpoint-input').value = parseFloat(val).toFixed(1);
+        }
+        function onManualInput(val) {
+            let v = parseFloat(val);
+            if (isNaN(v)) return;
+            v = Math.min(100, Math.max(0, v));
+            document.getElementById('setpoint-slider').value = v;
+        }
+
+        // ── Gửi nhiệt độ cài đặt lên Firebase -> Python -> Nano ────────
+        function saveSetpoint() {
+            const val = parseFloat(document.getElementById('setpoint-input').value);
+            if (isNaN(val) || val < 0 || val > 100) {
+                alert('Giá trị không hợp lệ! Vui lòng nhập từ 0 đến 100°C.');
+                return;
+            }
+            refWebToNano.update({ NHIET_DO_CAI_DAT: val })
+                .then(() => alert(`✅ Đã gửi nhiệt độ cài đặt ${val.toFixed(1)}°C xuống Nano!`))
+                .catch(e => alert('❌ Lỗi khi gửi: ' + e));
+        }
+
+        // ── Lắng nghe dữ liệu từ Nano ──────────────────────────────────
+        refNanoToWeb.on('value', (snapshot) => {
+            const d = snapshot.val();
+            if (!d) return;
+
+            // Nhiệt độ thực
+            if (d.NHIET_DO_THUC !== undefined) {
+                document.getElementById('nhiet-do-thuc').textContent =
+                    parseFloat(d.NHIET_DO_THUC).toFixed(1);
+            }
+            // Nhiệt độ cài đặt đang chạy trên Nano
+            if (d.NHIET_DO_CAI_DAT !== undefined) {
+                document.getElementById('nhiet-do-cai-dat-hien-thi').textContent =
+                    parseFloat(d.NHIET_DO_CAI_DAT).toFixed(1);
+                // Đồng bộ thanh slider theo giá trị Nano đang dùng
+                document.getElementById('setpoint-slider').value = d.NHIET_DO_CAI_DAT;
+                document.getElementById('setpoint-input').value  =
+                    parseFloat(d.NHIET_DO_CAI_DAT).toFixed(1);
+            }
+            // Trạng thái sưởi
+            const badge   = document.getElementById('heating-badge');
+            const heatTxt = document.getElementById('heating-text');
+            if (d.HEATING) {
+                badge.className   = 'heating-badge on';
+                heatTxt.textContent = 'Sưởi: Đang Bật';
+            } else {
+                badge.className   = 'heating-badge off';
+                heatTxt.textContent = 'Sưởi: Tắt';
+            }
+            // Trạng thái kết nối
+            const statusBadge = document.getElementById('nano-status-badge');
+            const statusText  = document.getElementById('nano-status-text');
+            if (d.KET_NOI) {
+                statusBadge.className  = 'nano-status online';
+                statusText.textContent = '● Nano đang kết nối';
+            } else {
+                statusBadge.className  = 'nano-status offline';
+                statusText.textContent = '⚠ Nano mất kết nối';
+            }
+        });
 
         // --- SCRIPT 3: GỬI LỆNH XUỐNG PLC ---
         // Hàm gửi BOOL (Công tắc)
